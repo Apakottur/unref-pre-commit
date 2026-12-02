@@ -124,12 +124,18 @@ wheels = [
 
 [[package]]
 name = "unref"
-version = "0.6.3"
+version = "0.6.4"
 source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/ca/e1/ec79d109726da3da8192f03018a92b0af994c00c4fa56a229dde549e6816/unref-0.6.4.tar.gz", hash = "sha256:6f1223abb222e1d994aee2b5f3d1413a5dab22608271d4f3d767bd48a136eeb3", size = 341460, upload-time = "2026-12-02T13:10:07.457Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/89/c3/d14a3c0d06165a1842c425d854e1048ef15b10a5ae15e32e71577f099209/unref-0.6.3-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:dba8fd1f52fe9af678c26f14812bca619f29046778d8319caab719789586047e", size = 2771680, upload-time = "2026-12-02T10:52:47.981Z" },
-    { url = "https://files.pythonhosted.org/packages/11/81/390830e54f2200df67321ea23927a58d6354754046dec25792e591827a3d/unref-0.6.3-py3-none-macosx_11_0_arm64.whl", hash = "sha256:09fb38eb179429bcf0c15880fd9c7119b58a917eec8034c2dc271174f6deb21a", size = 2630486, upload-time = "2026-12-02T10:52:49.332Z" },
-    { url = "https://files.pythonhosted.org/packages/39/4f/ffd6c4d14c6f86b437ae9eedf1c79d60e33ccde8a9233d84ba151859ea7b/unref-0.6.3-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:fbfaa8389409b2fd3cb63da65022dc8e799f2f050c3d9653fb1687a5f8634d25", size = 2846350, upload-time = "2026-12-02T10:52:50.995Z" },
+    { url = "https://files.pythonhosted.org/packages/ff/12/593994834aa7c700dd0da981362a2be234d64ae32ffa40c221175aeac7d1/unref-0.6.4-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:011fdfe33830b9497bbb672f8558047e998708ed343103c6981086989530aded", size = 2776821, upload-time = "2026-12-02T13:09:56.816Z" },
+    { url = "https://files.pythonhosted.org/packages/f7/e7/4684e91b8c6826fda30608136ca551ff059f096b07bfaab5888a49e3a60f/unref-0.6.4-py3-none-macosx_11_0_arm64.whl", hash = "sha256:27e24cfe56c66771a690559bb6de42778a8da67629950c6e7231f6453da951df", size = 2632531, upload-time = "2026-12-02T13:09:58.418Z" },
+    { url = "https://files.pythonhosted.org/packages/75/b1/f05116d50f9ccfd5d615a450f71ee2e452dcaa33b0e214d1dc883c6705f9/unref-0.6.4-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:f74bdbddbc3d89ba92ca832c92572beac40a057b6b39282f56d00b68e1e73605", size = 2849243, upload-time = "2026-12-02T13:09:59.603Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/a3/58af1a6a9a201e479fe30c99247bce4a4f2d10cdfc3121bbcee7143c487f/unref-0.6.4-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:02389ae3a58a5dcff7faf573dd7db853dbb235c45e22cc3edd12d7f94b530d09", size = 2845699, upload-time = "2026-12-02T13:10:01.337Z" },
+    { url = "https://files.pythonhosted.org/packages/aa/0e/50eba5c792d5b511351f8c46b4c9f8e065f09901e40adb73560994d16342/unref-0.6.4-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:a2b6a3b9f78151d6a04b2060a4ed20728400dca1cdeb4984e8cf9da911cb9e02", size = 2719420, upload-time = "2026-12-02T13:10:02.655Z" },
+    { url = "https://files.pythonhosted.org/packages/9a/80/85b2112eadf79f62d0fadf177de7335f22574f64befbf42ad13de2991f43/unref-0.6.4-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:fcdb8fd40f1f3c07ca46a6ebd7e85052cea3b03177c2c0150c55c54ec09382a4", size = 2919152, upload-time = "2026-12-02T13:10:04.014Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/01/899f7ded1513f0e71c1cbc08bbcf315d2f67a0566920a69e74aca4760696/unref-0.6.4-py3-none-win_amd64.whl", hash = "sha256:3a4124a50d006a89daff3359fca7674e84daaa08560bbd8da4c55d0173100921", size = 2863278, upload-time = "2026-12-02T13:10:05.154Z" },
+    { url = "https://files.pythonhosted.org/packages/2a/07/2ff816501da4d960b78c0594ed19d42d8318fc0d34b3e4c9d963f1f3e183/unref-0.6.4-py3-none-win_arm64.whl", hash = "sha256:b49852096430f44b8f2cd6926cfcf32811668f3d9352d9952b627b0681276882", size = 2692727, upload-time = "2026-12-02T13:10:06.321Z" },
 ]
 
 [[package]]
@@ -151,7 +157,7 @@ dev = [
 dev = ">=3.15"
 
 [package.metadata]
-requires-dist = [{ name = "unref", specifier = "==0.6.3" }]
+requires-dist = [{ name = "unref", specifier = "==0.6.4" }]
 
 [package.metadata.requires-dev]
 dev = [
