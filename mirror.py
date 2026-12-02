@@ -22,7 +22,8 @@ _FILES = {
     "README.md": r'(rev: v|rev = "v)[0-9.]+',
 }
 # PyPI's JSON API can name a release before the simple index that `uv lock` reads, which is cached for up to 10
-# minutes. `uv lock` is retried for longer than that.
+# minutes, and the cached index can name only the files of the release that were uploaded first. `uv lock` is
+# retried for longer than that, until the lock has every file of the release.
 _LOCK_ATTEMPTS = 48
 _LOCK_DELAY_SECONDS = 15
 
@@ -57,20 +58,38 @@ def _set_version(version: Version) -> None:
         file.write_text(text)
 
 
+def _released_files(version: Version) -> set[str]:
+    """The names of the files of a release of unref on PyPI."""
+    response = httpx.get(f"https://pypi.org/pypi/unref/{version}/json", timeout=30)
+    response.raise_for_status()
+    return {file["filename"] for file in response.json()["urls"]}
+
+
+def _locked_files() -> set[str]:
+    """The names of the files of unref in `uv.lock`."""
+    with (_ROOT / "uv.lock").open("rb") as stream:
+        packages = tomllib.load(stream)["package"]
+    package = next(package for package in packages if package["name"] == "unref")
+    files = [package["sdist"], *package["wheels"]] if "sdist" in package else package["wheels"]
+    return {file["url"].rpartition("/")[2] for file in files}
+
+
 def _lock(version: Version) -> None:
+    released = _released_files(version)
     for attempt in range(1, _LOCK_ATTEMPTS + 1):
         try:
             # Without the refresh, uv could reuse its own cache of the index from the attempt before.
             shpyx.run(["uv", "lock", "--refresh-package", "unref"], exec_dir=_ROOT)
-            return
         except shpyx.ShpyxVerificationError as error:
-            if attempt == _LOCK_ATTEMPTS:
-                raise
-            print(
-                f"Attempt {attempt} of {_LOCK_ATTEMPTS} to lock unref {version} failed:\n{error.result.stderr}",
-                flush=True,
-            )
-            time.sleep(_LOCK_DELAY_SECONDS)
+            failure = error.result.stderr
+        else:
+            if not (missing := released - _locked_files()):
+                return
+            failure = f"The lock misses {', '.join(sorted(missing))}."
+        if attempt == _LOCK_ATTEMPTS:
+            raise RuntimeError(f"Could not lock unref {version}:\n{failure}")
+        print(f"Attempt {attempt} of {_LOCK_ATTEMPTS} to lock unref {version} failed:\n{failure}", flush=True)
+        time.sleep(_LOCK_DELAY_SECONDS)
 
 
 def main() -> None:

@@ -35,7 +35,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Mirror the new releases
-        run: uv run --locked mirror.py
+        # Only the script's own dependencies, so that a lock of unref that misses a wheel does not stop the mirror.
+        run: uv run --locked --only-group dev mirror.py
 
       - name: Push and release the new versions
         env:
