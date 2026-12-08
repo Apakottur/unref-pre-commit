@@ -1,7 +1,7 @@
 [dependency-groups]
 dev = [
-  "httpx==0.28.1",
-  "packaging==26.3",
+  "httpx==0.29.0",
+  "packaging==26.4",
   "shpyx==1.0.3",
 ]
 
