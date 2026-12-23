@@ -1,7 +1,7 @@
 - id: unref
   name: unref
   description: An extremely fast Python dead code finder, written in Rust.
-  entry: unref
+  entry: unref check
   language: python
   types: [python]
   # Finding unused code needs the whole project, not only the changed files.
